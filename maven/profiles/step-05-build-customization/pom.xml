@@ -55,9 +55,13 @@
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-jar-plugin</artifactId>
                         <version>3.4.1</version>
+                        <!-- 打包时定制 jar 内的 META-INF/MANIFEST.MF -->
                         <configuration>
+                            <!-- archive 对应 jar 归档配置 -->
                             <archive>
+                                <!-- manifestEntries 向 MANIFEST.MF 追加自定义键值对 -->
                                 <manifestEntries>
+                                    <!-- 写入 Build-Profile: ${app.env}；当前 prod profile 下最终为 Build-Profile: prod -->
                                     <Build-Profile>${app.env}</Build-Profile>
                                 </manifestEntries>
                             </archive>
