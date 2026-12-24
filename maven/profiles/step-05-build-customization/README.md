@@ -30,6 +30,8 @@ mvn -q clean package -Pstaging
 ls -l target/*.jar
 ```
 
+> 说明：`unzip -p <jar> <文件>` 会把 jar 包内指定文件的内容直接输出到终端，不会解压到当前目录。上面的两条命令分别用来查看 `deploy-note.txt` 的过滤结果和 `META-INF/MANIFEST.MF`；查看 jar 内文件列表可用 `unzip -l <jar>`。命令细节见 [unzip -p 是什么](https://daihaowxg.github.io/tech-notes/notes/tools/unzip-p/)。
+
 确认 prod profile 里的依赖也进入了有效 POM：
 
 ```bash
