@@ -10,14 +10,15 @@
 
 ## 运行
 
-在 `maven-profiles-demo` 目录下执行：
+在 `maven/profiles` 目录下执行：
 
 ```bash
 ./run-step.sh step-01-basic                  # 不激活 profile，使用基础属性
 ./run-step.sh step-01-basic -Pdev
 ./run-step.sh step-01-basic -Pprod
-./run-step.sh step-01-basic -Pdev,prod       # 同时激活多个
-./run-step.sh step-01-basic -Pprod -Pdev     # 等价于上一条，仍然是后声明的 prod 优先
+./run-step.sh step-01-basic -Pdev,prod       # 同时激活多个（pom.xml 中 prod 声明在 dev 后，故 prod 优先）
+./run-step.sh step-01-basic -Pprod,dev       # 调换命令行顺序，依然是 pom.xml 中后声明的 prod 优先
+./run-step.sh step-01-basic -Pprod -Pdev     # 多次 -P 写法等价于逗号写法，同样是 prod 优先
 ```
 
 也可以进入本目录直接用 Maven：

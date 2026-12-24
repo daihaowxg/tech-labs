@@ -8,7 +8,7 @@
 
 ## 运行
 
-在 `maven-profiles-demo/step-07-multi-module` 目录下执行：
+在 `maven/profiles/step-07-multi-module` 目录下执行：
 
 ```bash
 mvn -q clean compile -Denv=prod

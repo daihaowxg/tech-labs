@@ -1,6 +1,9 @@
 # Maven Profiles 逐步练习
 
-- **对应笔记**：[什么是 Maven 资源过滤](https://daihaowxg.github.io/tech-notes/notes/maven/resource-filtering/)（[Maven 主题目录](https://daihaowxg.github.io/tech-notes/notes/maven/)）
+- **对应笔记**：
+  - [什么是 Maven 资源过滤](https://daihaowxg.github.io/tech-notes/notes/maven/resource-filtering/)
+  - [Maven 多 Profile 激活与合并顺序](https://daihaowxg.github.io/tech-notes/notes/maven/profile-activation-order/)
+  - [Maven 主题目录](https://daihaowxg.github.io/tech-notes/notes/maven/)
 - **语言与环境**：JDK 17+、Maven 3.9+
 
 一套按主题拆分的 Maven profiles 动手练习。每个 `step-*` 都是独立的小 Maven 项目，用资源过滤把“当前生效的属性”写进 `app.properties`，再打印出来，方便直观看到每个 profile 的作用。

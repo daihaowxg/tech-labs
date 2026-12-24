@@ -12,7 +12,7 @@
 
 ## 运行
 
-在 `maven-profiles-demo` 目录下执行：
+在 `maven/profiles` 目录下执行：
 
 ```bash
 ./run-step.sh step-04-implicit-activators
