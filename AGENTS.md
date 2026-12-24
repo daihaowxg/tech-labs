@@ -27,4 +27,5 @@ python3 scripts/check_labs.py
 python3 scripts/check_labs.py --notes-dir ../tech-notes
 ```
 
+- **交付与推送节奏**：与 `tech-notes` 联动的实验改动先在本地完成实验验证、`check_labs.py --notes-dir ../tech-notes` 与本地提交，**默认不自动 `git push`**；待用户在 `http://localhost:1313/tech-notes/` 本地预览确认无误后再随笔记仓一并推送（除非用户明确要求直接推送）。
 - **Git 提交**：采用 `type(scope): 中文描述`（如 `feat(backend): 新增 Spring 事务传播验证实验`），专有名词、命令与路径保留原文。
