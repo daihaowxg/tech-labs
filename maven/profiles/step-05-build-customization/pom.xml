@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.daihaowxg</groupId>
+    <artifactId>maven-profiles-step-05</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Maven Profiles Step 05 - Build Customization</name>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- dev 作为基础默认值 -->
+        <app.env>dev</app.env>
+        <db.url>jdbc:h2:mem:dev</db.url>
+        <banner>Development build</banner>
+    </properties>
+
+    <profiles>
+        <profile>
+            <id>staging</id>
+            <properties>
+                <app.env>staging</app.env>
+                <db.url>jdbc:h2:mem:staging</db.url>
+                <banner>Staging build</banner>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>prod</id>
+            <properties>
+                <app.env>prod</app.env>
+                <db.url>jdbc:oracle:thin:@prod-db:1521:app</db.url>
+                <banner>Production build</banner>
+            </properties>
+
+            <!-- profile 可以追加依赖 -->
+            <dependencies>
+                <dependency>
+                    <groupId>org.apache.commons</groupId>
+                    <artifactId>commons-lang3</artifactId>
+                    <version>3.14.0</version>
+                </dependency>
+            </dependencies>
+
+            <!-- profile 也可以配置插件：给 prod 的 jar 写入 manifest -->
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-jar-plugin</artifactId>
+                        <version>3.4.1</version>
+                        <configuration>
+                            <archive>
+                                <manifestEntries>
+                                    <Build-Profile>${app.env}</Build-Profile>
+                                </manifestEntries>
+                            </archive>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+    <build>
+        <!-- 打包文件名随环境变化 -->
+        <finalName>${project.artifactId}-${app.env}</finalName>
+        <resources>
+            <!-- 基础资源 -->
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+            <!-- 随 app.env 切换的专属资源目录，后加载的会覆盖先加载的同名文件 -->
+            <resource>
+                <directory>src/main/resources-${app.env}</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+</project>

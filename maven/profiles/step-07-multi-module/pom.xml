@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.daihaowxg</groupId>
+    <artifactId>maven-profiles-step-07</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Maven Profiles Step 07 - Multi Module Parent</name>
+
+    <modules>
+        <module>app</module>
+        <module>lib</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <app.env>dev</app.env>
+        <db.url>jdbc:h2:mem:dev</db.url>
+        <greeting>Hello from parent default</greeting>
+    </properties>
+
+    <!-- 父 POM 中定义的 profile：激活后，效果（属性、插件等）会被子模块继承 -->
+    <profiles>
+        <profile>
+            <id>env-test</id>
+            <activation>
+                <property>
+                    <name>env</name>
+                    <value>test</value>
+                </property>
+            </activation>
+            <properties>
+                <app.env>test</app.env>
+                <db.url>jdbc:h2:mem:test</db.url>
+                <greeting>Hello from parent test profile</greeting>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>env-prod</id>
+            <activation>
+                <property>
+                    <name>env</name>
+                    <value>prod</value>
+                </property>
+            </activation>
+            <properties>
+                <app.env>prod</app.env>
+                <db.url>jdbc:oracle:thin:@prod-db:1521:app</db.url>
+                <greeting>Hello from parent prod profile</greeting>
+            </properties>
+        </profile>
+    </profiles>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <plugins>
+            <!-- 子模块打包时会继承这段 jar 插件配置 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+                <configuration>
+                    <archive>
+                        <manifestEntries>
+                            <Inherited-Profile>${app.env}</Inherited-Profile>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,3 @@
+profile=${app.env}
+db=${db.url}
+banner=${banner}

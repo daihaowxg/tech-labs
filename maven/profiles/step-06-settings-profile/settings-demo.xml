@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <!--
+        settings.xml 中的 profile 只能定义 <properties>、<repositories>、<pluginRepositories>。
+        这里用 -s settings-demo.xml 加载它，不会改动你真正的 ~/.m2/settings.xml。
+    -->
+    <profiles>
+        <profile>
+            <id>settings-local</id>
+            <properties>
+                <app.env>from-settings</app.env>
+                <db.url>jdbc:settings://local</db.url>
+                <settings.only>provided-by-settings-profile</settings.only>
+            </properties>
+            <repositories>
+                <repository>
+                    <id>settings-demo-repo</id>
+                    <url>https://repo.maven.apache.org/maven2</url>
+                </repository>
+            </repositories>
+        </profile>
+    </profiles>
+
+    <!-- 不写 activation，也能通过 activeProfiles 每次自动激活 -->
+    <activeProfiles>
+        <activeProfile>settings-local</activeProfile>
+    </activeProfiles>
+</settings>

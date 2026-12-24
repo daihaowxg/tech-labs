@@ -1,0 +1,2 @@
+This marker file activates the "feature-flag" profile via <file><exists>.
+Rename it temporarily to observe the "no-flag" profile taking effect.

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.daihaowxg</groupId>
+    <artifactId>maven-profiles-step-06</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Maven Profiles Step 06 - Settings Profile</name>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- POM 侧的兜底值 -->
+        <app.env>from-pom-base</app.env>
+        <db.url>jdbc:pom://base</db.url>
+        <settings.only>not-set</settings.only>
+        <pom.only>base</pom.only>
+    </properties>
+
+    <profiles>
+        <!-- 需要 -Ppom-override 显式激活，用来和 settings.xml 中的 profile 对比优先级 -->
+        <profile>
+            <id>pom-override</id>
+            <properties>
+                <app.env>from-pom-profile</app.env>
+                <db.url>jdbc:pom://profile</db.url>
+                <settings.only>from-pom-profile</settings.only>
+                <pom.only>from-pom-profile</pom.only>
+            </properties>
+        </profile>
+    </profiles>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+</project>

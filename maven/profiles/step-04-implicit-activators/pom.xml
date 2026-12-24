@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.daihaowxg</groupId>
+    <artifactId>maven-profiles-step-04</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Maven Profiles Step 04 - Implicit Activators</name>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <jdk.profile>none</jdk.profile>
+        <os.profile>none</os.profile>
+        <file.profile>none</file.profile>
+        <combo.profile>off</combo.profile>
+    </properties>
+
+    <profiles>
+        <!-- JDK 版本在 [17, ) 区间内时激活 -->
+        <profile>
+            <id>jdk17-plus</id>
+            <activation>
+                <jdk>[17,)</jdk>
+            </activation>
+            <properties>
+                <jdk.profile>17+</jdk.profile>
+            </properties>
+        </profile>
+
+        <!-- 操作系统 family 是 mac 时激活 -->
+        <profile>
+            <id>os-mac</id>
+            <activation>
+                <os>
+                    <family>mac</family>
+                </os>
+            </activation>
+            <properties>
+                <os.profile>mac</os.profile>
+            </properties>
+        </profile>
+
+        <!-- 文件存在时激活 -->
+        <profile>
+            <id>feature-flag</id>
+            <activation>
+                <file>
+                    <exists>src/main/resources/feature.flag</exists>
+                </file>
+            </activation>
+            <properties>
+                <file.profile>on</file.profile>
+            </properties>
+        </profile>
+
+        <!-- 文件不存在时激活 -->
+        <profile>
+            <id>no-flag</id>
+            <activation>
+                <file>
+                    <missing>src/main/resources/feature.flag</missing>
+                </file>
+            </activation>
+            <properties>
+                <file.profile>off</file.profile>
+            </properties>
+        </profile>
+
+        <!-- 不同类型的条件写在同一个 activation 里：需要全部满足（AND） -->
+        <profile>
+            <id>combo</id>
+            <activation>
+                <jdk>[17,)</jdk>
+                <property>
+                    <name>combo</name>
+                </property>
+            </activation>
+            <properties>
+                <combo.profile>on</combo.profile>
+            </properties>
+        </profile>
+    </profiles>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+</project>

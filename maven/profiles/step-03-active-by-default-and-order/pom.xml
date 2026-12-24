@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.daihaowxg</groupId>
+    <artifactId>maven-profiles-step-03</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Maven Profiles Step 03 - activeByDefault and Order</name>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- 故意不在这里给 app.env / greeting 兜底，用来暴露 activeByDefault 失效的坑 -->
+        <color>unset</color>
+        <quality.enabled>false</quality.enabled>
+    </properties>
+
+    <profiles>
+        <!-- 默认 profile：注意 activeByDefault 的生效条件 -->
+        <profile>
+            <id>default-dev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <app.env>dev</app.env>
+                <greeting>Hello from default-dev</greeting>
+            </properties>
+        </profile>
+
+        <!-- 一个不相关的显式 profile -->
+        <profile>
+            <id>quality</id>
+            <properties>
+                <quality.enabled>true</quality.enabled>
+            </properties>
+        </profile>
+
+        <!-- 下面两个都设置 color，用来观察声明顺序 -->
+        <profile>
+            <id>color-a</id>
+            <properties>
+                <color>red</color>
+            </properties>
+        </profile>
+        <profile>
+            <id>color-b</id>
+            <properties>
+                <color>blue</color>
+            </properties>
+        </profile>
+    </profiles>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+</project>
