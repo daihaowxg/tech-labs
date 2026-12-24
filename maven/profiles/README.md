@@ -3,7 +3,7 @@
 - **对应笔记**：
   - [什么是 Maven 资源过滤](https://daihaowxg.github.io/tech-notes/notes/maven/resource-filtering/)
   - [Maven 多 Profile 激活与合并顺序](https://daihaowxg.github.io/tech-notes/notes/maven/profile-activation-order/)
-  - [Maven 示例命令里的 -q 与 -cp 是什么](https://daihaowxg.github.io/tech-notes/notes/maven/maven-command-options/)
+  - [mvn 命令参数速查](https://daihaowxg.github.io/tech-notes/notes/maven/mvn-cli-options/)
   - [Maven 主题目录](https://daihaowxg.github.io/tech-notes/notes/maven/)
 - **语言与环境**：JDK 17+、Maven 3.9+
 
