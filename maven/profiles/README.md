@@ -1,6 +1,7 @@
 # Maven Profiles 逐步练习
 
 - **对应笔记**：
+  - [Maven Profiles 是什么](https://daihaowxg.github.io/tech-notes/notes/maven/profiles/)
   - [什么是 Maven 资源过滤](https://daihaowxg.github.io/tech-notes/notes/maven/resource-filtering/)
   - [Maven 多 Profile 激活与合并顺序](https://daihaowxg.github.io/tech-notes/notes/maven/profile-activation-order/)
   - [mvn 命令参数速查](https://daihaowxg.github.io/tech-notes/notes/maven/mvn-cli-options/)
